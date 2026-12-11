@@ -1,3 +1,21 @@
+# About this project
+
+# How to run:
+# install nodepackagemanager by opening a terminal and doing 'npm install' so that we have the resources the project needs
+# npm lets us run the webpage and make changes in realtime
+# to run the webpage, type in terminal 'npm run dev'
+# Press h + enter to open the live page
+# Additionally, if the dates for the animal cards do not display, the command 'npm install dayjs' may be necessary
+
+   - What does Day.js do for this project?
+   # Dayjs lets us see the date of when animals were adopted and how long theyve been in the shelter
+   - What is the size of the `.js` file that `npm run build` reports?
+   # 10.68 kb
+   - Could you have done the same thing without Day.js? Was it worth adding?
+   # Maybe there is an alternative and native way to get the dates in javascript.
+   # I don't think adding dayjs was a bad idea because it a small addition to the project that
+   # doesn't take up too much space and formats dates conveniently.
+
 # Assignment 4 — Loading Data with async and npm
 
 You will continue building the animal adoption app in this assignment, but instead of working with an array of local data, you will fetch the data from a json file. While fetching the data, your interface will display a "loading" message, and depending on the response, show the resulting list or an error message.
@@ -211,7 +229,7 @@ you'll use the [Day.js](https://day.js.org/) package.
 
 **Check:** each card shows its arrival date which matches the table below.
 The number of days depends on today's date, so yours will be larger than the
-example.
+example. X
 
 ### TODO 5: Document the project
 
