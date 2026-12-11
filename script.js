@@ -1,5 +1,7 @@
 "use strict";
 
+import dayjs from "dayjs";
+
 /*
  * Animal Adoption Board
  *
@@ -61,6 +63,11 @@ function displayAnimals(animalArray) {
 		const button = document.createElement("button");
 		button.type = "button";
 		button.textContent = animal.adopted ? "Return" : "Adopt";
+
+		const arrivalPara = document.createElement("p");
+		arrivalPara.innerHTML = dayjs(animal.intakeDate).format("MMM D, YYYY"); // "Aug 20, 2026"
+		const daysSinceArrivalPara = document.createElement("p");
+		daysSinceArrivalPara.innerHTML = dayjs().diff(animal.intakeDate, "day");  
 
 		// This callback doesn't run now. It runs later, each time the user
 		// clicks this card's button. It knows which animal to change because
@@ -157,7 +164,7 @@ sortSelect.addEventListener("change", () => {
 	updateDisplay();
 });
 
-// I modified this code that I wrote in lecture 12 to fit here
+// I modified this code that I wrote in lecture 12 (i think, but i mislabelled my lectures) to fit here
 async function loadAnimals() {
     let animalCountPara = document.querySelector("#animal-count");
 	let animalListPara = document.querySelector("#animal-list");

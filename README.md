@@ -191,12 +191,12 @@ you'll use the [Day.js](https://day.js.org/) package.
 
    Look at `package.json` again. Day.js is listed under `"dependencies"`,
    while Vite is under `"devDependencies"`. Day.js runs in the browser as part
-   of your app, while Vite is only a development tool.
+   of your app, while Vite is only a development tool. X
 
 2. At the very top of `script.js`, import it:
 
    ```js
-   import dayjs from "dayjs";
+   import dayjs from "dayjs"; X
    ```
 
 3. In `displayAnimals()`, add a paragraph to each card showing the arrival
