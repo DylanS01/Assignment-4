@@ -16,7 +16,6 @@ import dayjs from "dayjs";
 // ------------------------------------
 // Animal Data
 // ------------------------------------
-const result = fetch("animals.json");
 let animals = [];
 
 // What the user currently wants to see. The page controls change these.
@@ -60,14 +59,15 @@ function displayAnimals(animalArray) {
 		const status = document.createElement("p");
 		status.textContent = animal.adopted ? "Adopted" : "Available";
 
+		const arrivalPara = document.createElement("p");
+		arrivalPara.textContent = "date of intake: " + (dayjs(animal.intakeDate).format("MMM D, YYYY")); // "Aug 20, 2026"
+		
+		const daysSinceArrivalPara = document.createElement("p");
+		daysSinceArrivalPara.textContent = "days since intake: " + (dayjs().diff(animal.intakeDate, "day"));
+
 		const button = document.createElement("button");
 		button.type = "button";
 		button.textContent = animal.adopted ? "Return" : "Adopt";
-
-		const arrivalPara = document.createElement("p");
-		arrivalPara.innerHTML = dayjs(animal.intakeDate).format("MMM D, YYYY"); // "Aug 20, 2026"
-		const daysSinceArrivalPara = document.createElement("p");
-		daysSinceArrivalPara.innerHTML = dayjs().diff(animal.intakeDate, "day");  
 
 		// This callback doesn't run now. It runs later, each time the user
 		// clicks this card's button. It knows which animal to change because
@@ -75,7 +75,7 @@ function displayAnimals(animalArray) {
 		// remembers this card's animal (a closure) and passes its id along.
 		button.addEventListener("click", () => toggleAdoption(animal.id));
 
-		card.append(heading, details, status, button);
+		card.append(heading, details, status, arrivalPara, daysSinceArrivalPara, button);
 		animalList.appendChild(card);
 	});
 }
@@ -173,7 +173,7 @@ async function loadAnimals() {
     try {
 		// await works in an async function to await a response and keep other code on the site functioning simultaneously
         const response = await fetch("animals.json");
-        if (!(await result).ok) { // if response ok is false, we'll throw the error and status code
+        if (!(await response).ok) { // if response ok is false, we'll throw the error and status code
             throw new Error("Failed: " + result.status + ". try refreshing the page");
         };
         const animals = await response.json();
