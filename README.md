@@ -80,7 +80,7 @@ Open the VS Code terminal in the project folder and work through these steps.
 5. Start the development server:
 
    ```
-   npm run dev
+   npm run dev X
    ```
 
    Vite prints an address such as `http://localhost:5173/`. Ctrl+click it to
@@ -113,8 +113,7 @@ In `script.js`:
 
 2. At the very bottom of the file, delete the two lines that display the
    animals when the page opens (`displayAnimals(animals);` and
-   `updateCount();`). We'll replace these later.
-
+   `updateCount();`). We'll replace these later. X
 
 ### TODO 3: Load the animals with fetch
 
