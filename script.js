@@ -161,23 +161,24 @@ sortSelect.addEventListener("change", () => {
 async function loadAnimals() {
     let animalCountPara = document.querySelector("#animal-count");
 	let animalListPara = document.querySelector("#animal-list");
-	animalCountPara = "Loading animals...";
+	animalCountPara.innerHTML = "Loading animals...";
+	animalListPara.innerHTML = "";
     try {
-        const response = await fetch("students.json");
-        if (!(await result).ok) {
-            throw new Error("Failed: " + result.status);
+		// await works in an async function to await a response and keep other code on the site functioning simultaneously
+        const response = await fetch("animals.json");
+        if (!(await result).ok) { // if response ok is false, we'll throw the error and status code
+            throw new Error("Failed: " + result.status + ". try refreshing the page");
         };
         const students = await response.json();
-        if (students.length === 0) {
+        if (students.length === 0) { // if nothing gets returned from the fetch
             showMsg("Error: No students found");
         } else {
             hideMsg();
         };
         console.log(students);
         render(students, list);
-    } catch (error) {
+    } catch (error) { // anything else that could go wrong, log the error message
         console.log("Something went wrong: " + error.message);
-        showMsg("Error: Students could not be loaded");
+        showMsg("Error: Animals could not be loaded; try refreshing the page");
     };
-    loadButton.disabled = false;
 };
