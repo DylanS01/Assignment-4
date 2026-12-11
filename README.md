@@ -4,7 +4,7 @@
 # install nodepackagemanager by opening a terminal and doing 'npm install' so that we have the resources the project needs
 # npm lets us run the webpage and make changes in realtime
 # to run the webpage, type in terminal 'npm run dev'
-# Press h + enter to open the live page
+# Press o + enter to open the live page
 # Additionally, if the dates for the animal cards do not display, the command 'npm install dayjs' may be necessary
 
    - What does Day.js do for this project?
