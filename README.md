@@ -63,7 +63,7 @@ Open the VS Code terminal in the project folder and work through these steps.
    "scripts": {
      "dev": "vite",
      "build": "vite build",
-     "preview": "vite preview"
+     "preview": "vite preview" // I copied the whole package json file from another project we did.
    },
    ```
 
@@ -72,7 +72,7 @@ Open the VS Code terminal in the project folder and work through these steps.
 4. In `index.html`, change the script tag to:
 
    ```html
-   <script type="module" src="script.js"></script>
+   <script type="module" src="script.js"></script> X
    ```
 
    `type="module"` lets `script.js` use `import`.
